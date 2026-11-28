@@ -1,25 +1,30 @@
 import Link from 'next/link'
 import Layout from 'components/Layout'
 import { aim } from 'data/sample'
+import { T } from 'lib/i18n'
 
 // As dicas mudam conforme os números do jogador.
 function getTips() {
-  const tips: { title: string; text: string }[] = []
+  const tips: { title: string; text: string; vars?: Record<string, number> }[] =
+    []
   if (aim.body >= 60) {
     tips.push({
       title: 'Mira mais alta',
-      text: `${aim.body}% dos seus tiros vão no peito. Deixe a mira na altura da cabeça enquanto anda, pra não precisar subir na hora do tiro.`
+      text: '{n}% dos seus tiros vão no peito. Deixe a mira na altura da cabeça enquanto anda, pra não precisar subir na hora do tiro.',
+      vars: { n: aim.body }
     })
   }
   if (aim.legs >= 8) {
     tips.push({
       title: 'Menos tiro no pé',
-      text: `${aim.legs}% nas pernas costuma vir de spray longo. De longe, atire em toques ou rajadas curtas.`
+      text: '{n}% nas pernas costuma vir de spray longo. De longe, atire em toques ou rajadas curtas.',
+      vars: { n: aim.legs }
     })
   }
   tips.push({
-    title: `Sua meta: ${aim.hsTarget}% de HS`,
-    text: 'O app acompanha sua evolução partida a partida.'
+    title: 'Sua meta: {n}% de HS',
+    text: 'O app acompanha sua evolução partida a partida.',
+    vars: { n: aim.hsTarget }
   })
   return tips
 }
@@ -83,7 +88,9 @@ const MiraPage = () => (
         }}
       >
         <div className="card">
-          <span className="label">Taxa de HS por partida</span>
+          <span className="label">
+            <T>Taxa de HS por partida</T>
+          </span>
           <div
             style={{
               display: 'flex',
@@ -109,15 +116,21 @@ const MiraPage = () => (
             className="hint"
             style={{ display: 'flex', justifyContent: 'space-between' }}
           >
-            <span>20 partidas atrás</span>
-            <span>Última partida</span>
+            <span>
+              <T>20 partidas atrás</T>
+            </span>
+            <span>
+              <T>Última partida</T>
+            </span>
           </div>
         </div>
 
         <div className="card" style={{ gap: 16 }}>
-          <span className="label">O que melhorar</span>
-          {getTips().map((t, i) => (
-            <div key={t.title} style={{ display: 'flex', gap: 14 }}>
+          <span className="label">
+            <T>O que melhorar</T>
+          </span>
+          {getTips().map((tip, i) => (
+            <div key={tip.title} style={{ display: 'flex', gap: 14 }}>
               <span
                 style={{
                   flex: '0 0 auto',
@@ -136,7 +149,9 @@ const MiraPage = () => (
                 {i + 1}
               </span>
               <div>
-                <div style={{ fontWeight: 600 }}>{t.title}</div>
+                <div style={{ fontWeight: 600 }}>
+                  <T vars={tip.vars}>{tip.title}</T>
+                </div>
                 <div
                   style={{
                     fontSize: 14,
@@ -145,7 +160,7 @@ const MiraPage = () => (
                     marginTop: 4
                   }}
                 >
-                  {t.text}
+                  <T vars={tip.vars}>{tip.text}</T>
                 </div>
               </div>
             </div>
@@ -155,7 +170,7 @@ const MiraPage = () => (
             className="btn primary"
             style={{ alignSelf: 'flex-start' }}
           >
-            Treinar mira agora →
+            <T>Treinar mira agora →</T>
           </Link>
         </div>
       </div>

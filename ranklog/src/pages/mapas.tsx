@@ -1,5 +1,6 @@
 import Layout from 'components/Layout'
 import { maps } from 'data/sample'
+import { T } from 'lib/i18n'
 
 const cols = 'minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 2fr)'
 
@@ -15,31 +16,43 @@ const MapasPage = () => {
     >
       <section className="row">
         <div className="card">
-          <span className="label">Mapa em que você mais ganha</span>
+          <span className="label">
+            <T>Mapa em que você mais ganha</T>
+          </span>
           <span style={{ font: '700 34px var(--font-head)' }}>{best.name}</span>
           <span style={{ color: 'var(--text-2)' }}>
-            <b style={{ color: 'var(--accent)' }}>{best.winRate}%</b> de vitória
-            · {best.matches} partidas
+            <b style={{ color: 'var(--accent)' }}>{best.winRate}%</b>{' '}
+            <T>de vitória</T> · {best.matches} <T>partidas</T>
           </span>
         </div>
         <div className="card">
-          <span className="label">Mapa em que você menos ganha</span>
+          <span className="label">
+            <T>Mapa em que você menos ganha</T>
+          </span>
           <span style={{ font: '700 34px var(--font-head)' }}>
             {worst.name}
           </span>
           <span style={{ color: 'var(--text-2)' }}>
-            <b style={{ color: 'var(--warn)' }}>{worst.winRate}%</b> de vitória
-            · {worst.matches} partidas
+            <b style={{ color: 'var(--warn)' }}>{worst.winRate}%</b>{' '}
+            <T>de vitória</T> · {worst.matches} <T>partidas</T>
           </span>
         </div>
       </section>
 
       <section className="table">
         <div className="tr th" style={{ gridTemplateColumns: cols }}>
-          <span>Mapa</span>
-          <span>Partidas</span>
-          <span>Taxa de vitória</span>
-          <span>Pior agente no mapa</span>
+          <span>
+            <T>Mapa</T>
+          </span>
+          <span>
+            <T>Partidas</T>
+          </span>
+          <span>
+            <T>Taxa de vitória</T>
+          </span>
+          <span>
+            <T>Pior agente no mapa</T>
+          </span>
         </div>
         {sorted.map(m => (
           <div
@@ -75,7 +88,7 @@ const MapasPage = () => {
               {m.worst.agent}{' '}
               <b style={{ color: 'var(--warn)' }}>{m.worst.winRate}%</b>{' '}
               <span style={{ color: 'var(--faint)' }}>
-                ({m.worst.matches} partidas)
+                ({m.worst.matches} <T>partidas</T>)
               </span>
             </span>
           </div>
@@ -83,7 +96,7 @@ const MapasPage = () => {
       </section>
 
       <p className="hint">
-        Pior agente: só entram agentes com pelo menos 3 partidas no mapa.
+        <T>Pior agente: só entram agentes com pelo menos 3 partidas no mapa.</T>
       </p>
     </Layout>
   )

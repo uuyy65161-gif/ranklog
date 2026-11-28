@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import Layout from 'components/Layout'
 import { leaderboard, leaderboardActs } from 'data/sample'
+import { T, useT } from 'lib/i18n'
 
 // Ranking oficial da Riot (val-ranked-v1). Não precisa de opt-in.
 // Só inclui jogadores Imortal e Radiante.
 
 const RankingPage = () => {
+  const t = useT()
   const [act, setAct] = useState(leaderboardActs[0])
 
   return (
@@ -25,7 +27,7 @@ const RankingPage = () => {
             aria-pressed={a === act}
             onClick={() => setAct(a)}
           >
-            {a}
+            <T>{a}</T>
           </button>
         ))}
       </section>
@@ -36,10 +38,18 @@ const RankingPage = () => {
           style={{ gridTemplateColumns: '60px 2fr 1.2fr 1fr 1fr' }}
         >
           <span>#</span>
-          <span>Jogador</span>
-          <span>Ranque</span>
-          <span>RR</span>
-          <span>Vitórias</span>
+          <span>
+            <T>Jogador</T>
+          </span>
+          <span>
+            <T>Ranque</T>
+          </span>
+          <span>
+            <T>RR</T>
+          </span>
+          <span>
+            <T>Vitórias</T>
+          </span>
         </div>
         {leaderboard.map(p => (
           <div
@@ -69,8 +79,10 @@ const RankingPage = () => {
       </section>
 
       <p className="hint">
-        Dados de exemplo para “{act}”. No app final, vêm do ranking oficial da
-        Riot.
+        {t(
+          'Dados de exemplo para “{act}”. No app final, vêm do ranking oficial da Riot.',
+          { act: t(act) }
+        )}
       </p>
     </Layout>
   )

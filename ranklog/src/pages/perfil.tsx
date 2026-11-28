@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Layout from 'components/Layout'
 import { player, recentMatches } from 'data/sample'
+import { T } from 'lib/i18n'
 
 const fmt = (n: number) => n.toLocaleString('pt-BR')
 const firstDate = new Date(player.firstMatch + 'T12:00:00')
@@ -25,7 +26,7 @@ const PerfilPage = () => (
           className="placeholder"
           style={{ width: 96, height: 96, fontSize: 11 }}
         >
-          Cartão do jogador
+          <T>Cartão do jogador</T>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ font: '700 30px var(--font-head)' }}>
@@ -35,15 +36,21 @@ const PerfilPage = () => (
             </span>
           </div>
           <div style={{ fontSize: 14, color: 'var(--muted)' }}>
-            Título equipado:{' '}
-            <span style={{ color: 'var(--text)' }}>{player.title}</span>
+            <T>Título equipado:</T>{' '}
+            <span style={{ color: 'var(--text)' }}>
+              <T>{player.title}</T>
+            </span>
           </div>
-          <div className="hint">Conta conectada pela Riot</div>
+          <div className="hint">
+            <T>Conta conectada pela Riot</T>
+          </div>
         </div>
       </div>
 
       <div className="card">
-        <span className="label">Ranque atual</span>
+        <span className="label">
+          <T>Ranque atual</T>
+        </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div
             className="placeholder"
@@ -54,10 +61,10 @@ const PerfilPage = () => (
           </div>
           <div>
             <div style={{ font: '700 26px var(--font-head)' }}>
-              {player.rank}
+              <T>{player.rank}</T>
             </div>
             <div style={{ fontSize: 13, color: 'var(--muted)' }}>
-              Da última partida competitiva
+              <T>Da última partida competitiva</T>
             </div>
           </div>
         </div>
@@ -66,23 +73,34 @@ const PerfilPage = () => (
 
     <section className="grid3" aria-label="Resumo de partidas">
       <div className="card">
-        <span className="label">Partidas jogadas</span>
+        <span className="label">
+          <T>Partidas jogadas</T>
+        </span>
         <span className="bigNumber">{fmt(player.totalMatches)}</span>
-        <span className="hint">Todas as filas registradas</span>
-      </div>
-      <div className="card">
-        <span className="label">Jogando desde</span>
-        <span className="bigNumber">{sinceLabel}</span>
         <span className="hint">
-          Primeira partida encontrada: {firstDate.toLocaleDateString('pt-BR')}
+          <T>Todas as filas registradas</T>
         </span>
       </div>
       <div className="card">
-        <span className="label">Partidas neste ato</span>
+        <span className="label">
+          <T>Jogando desde</T>
+        </span>
+        <span className="bigNumber">{sinceLabel}</span>
+        <span className="hint">
+          <T>Primeira partida encontrada:</T>{' '}
+          {firstDate.toLocaleDateString('pt-BR')}
+        </span>
+      </div>
+      <div className="card">
+        <span className="label">
+          <T>Partidas neste ato</T>
+        </span>
         <span className="bigNumber" style={{ color: 'var(--accent)' }}>
           {player.actMatches}
         </span>
-        <span className="hint">{player.actName}</span>
+        <span className="hint">
+          <T>{player.actName}</T>
+        </span>
       </div>
     </section>
 
@@ -91,11 +109,21 @@ const PerfilPage = () => (
         className="tr th"
         style={{ gridTemplateColumns: '1.2fr 1fr 1fr 1fr 1fr 1fr' }}
       >
-        <span>Últimas partidas</span>
-        <span>Agente</span>
-        <span>Resultado</span>
-        <span>Placar</span>
-        <span>K/D/A</span>
+        <span>
+          <T>Últimas partidas</T>
+        </span>
+        <span>
+          <T>Agente</T>
+        </span>
+        <span>
+          <T>Resultado</T>
+        </span>
+        <span>
+          <T>Placar</T>
+        </span>
+        <span>
+          <T>K/D/A</T>
+        </span>
         <span />
       </div>
       {recentMatches.map(m => (
@@ -106,7 +134,10 @@ const PerfilPage = () => (
         >
           <span>
             <b>{m.map}</b>
-            <span className="hint"> · {m.when}</span>
+            <span className="hint">
+              {' '}
+              · <T>{m.when}</T>
+            </span>
           </span>
           <span>{m.agent}</span>
           <span
@@ -115,7 +146,7 @@ const PerfilPage = () => (
               fontWeight: 600
             }}
           >
-            {m.result}
+            <T>{m.result}</T>
           </span>
           <span>{m.score}</span>
           <span>{m.kda}</span>
@@ -123,7 +154,7 @@ const PerfilPage = () => (
             href="/partida"
             style={{ color: 'var(--accent)', textAlign: 'right' }}
           >
-            Ver placar →
+            <T>Ver placar →</T>
           </Link>
         </div>
       ))}
@@ -131,10 +162,10 @@ const PerfilPage = () => (
 
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
       <Link href="/agentes" className="btn">
-        Ver kills por agente →
+        <T>Ver kills por agente →</T>
       </Link>
       <Link href="/mapas" className="btn">
-        Ver desempenho nos mapas →
+        <T>Ver desempenho nos mapas →</T>
       </Link>
     </div>
   </Layout>

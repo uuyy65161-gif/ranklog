@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { T } from 'lib/i18n'
 
 // Tela 1 · Login
 // Por enquanto o botão só leva ao Perfil. Com a chave de produção,
@@ -32,7 +33,7 @@ const LoginPage = () => (
       <div>
         <h1 style={{ font: '700 36px var(--font-head)' }}>RankLog</h1>
         <p style={{ marginTop: 8, color: 'var(--muted)', lineHeight: 1.5 }}>
-          Seu ranque, suas partidas e seus melhores mapas em um só lugar.
+          <T>Seu ranque, suas partidas e seus melhores mapas em um só lugar.</T>
         </p>
       </div>
       <Link
@@ -40,7 +41,7 @@ const LoginPage = () => (
         className="btn primary"
         style={{ width: '100%', minHeight: 52, fontSize: 16 }}
       >
-        Entrar com a conta Riot
+        <T>Entrar com a conta Riot</T>
       </Link>
       <p
         style={{
@@ -54,11 +55,13 @@ const LoginPage = () => (
           textAlign: 'left'
         }}
       >
-        Ao conectar sua conta Riot, o seu perfil e as suas estatísticas de
-        VALORANT ficam visíveis para outros usuários do RankLog. Você pode
-        deixar o perfil privado ou desconectar a conta quando quiser.{' '}
+        <T>
+          Ao conectar sua conta Riot, o seu perfil e as suas estatísticas de
+          VALORANT ficam visíveis para outros usuários do RankLog. Você pode
+          deixar o perfil privado ou desconectar a conta quando quiser.
+        </T>{' '}
         <Link href="/privacidade" style={{ textDecoration: 'underline' }}>
-          Saiba mais
+          <T>Saiba mais</T>
         </Link>
       </p>
     </div>
@@ -66,10 +69,12 @@ const LoginPage = () => (
       className="legal"
       style={{ maxWidth: 560, textAlign: 'center', marginTop: 0 }}
     >
-      RankLog não é endossado pela Riot Games e não reflete as opiniões da Riot
-      Games ou de qualquer pessoa envolvida na produção ou gestão de
-      propriedades da Riot Games. VALORANT é marca registrada da Riot Games,
-      Inc.
+      <T>
+        RankLog não é endossado pela Riot Games e não reflete as opiniões da
+        Riot Games ou de qualquer pessoa envolvida na produção ou gestão de
+        propriedades da Riot Games. VALORANT é marca registrada da Riot Games,
+        Inc.
+      </T>
     </p>
   </main>
 )

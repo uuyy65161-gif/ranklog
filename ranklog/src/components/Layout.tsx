@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import type { ReactNode } from 'react'
+import { useT } from 'lib/i18n'
 
 const icons: Record<string, ReactNode> = {
   perfil: (
@@ -46,6 +47,18 @@ const icons: Record<string, ReactNode> = {
       <circle cx="12" cy="12" r="1" />
     </>
   ),
+  robo: (
+    <>
+      <rect x="6" y="4" width="12" height="9" rx="3" />
+      <path d="M9 8h.01M15 8h.01M12 13v3M8 21v-5h8v5" />
+    </>
+  ),
+  ia: (
+    <>
+      <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" />
+      <path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z" />
+    </>
+  ),
   configuracoes: (
     <>
       <path d="M4 6h10M4 12h4M12 12h8M4 18h12" />
@@ -71,6 +84,9 @@ const links = [
   { href: '/mapas', label: 'Mapas', icon: 'mapas' },
   { href: '/mira', label: 'Mira', icon: 'mira' },
   { href: '/treino', label: 'Treino de mira', icon: 'treino' },
+  { href: '/treino3d', label: 'Treino bolinhas', icon: 'mira' },
+  { href: '/treino-robos', label: 'Treino robôs', icon: 'robo' },
+  { href: '/analise', label: 'Análise IA', icon: 'ia' },
   { href: '/configuracoes', label: 'Configurações', icon: 'configuracoes' }
 ]
 
@@ -101,10 +117,11 @@ type Props = {
 
 export default function Layout({ title, subtitle, actions, children }: Props) {
   const { pathname } = useRouter()
+  const t = useT()
 
   return (
     <div className="app">
-      <nav className="sidebar" aria-label="Menu">
+      <nav className="sidebar" aria-label={t('Menu')}>
         <div className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" width={28} height={28} alt="" />
@@ -119,7 +136,7 @@ export default function Layout({ title, subtitle, actions, children }: Props) {
             aria-current={pathname === link.href ? 'page' : undefined}
           >
             <Icon name={link.icon} />
-            {link.label}
+            {t(link.label)}
           </Link>
         ))}
 
@@ -127,26 +144,28 @@ export default function Layout({ title, subtitle, actions, children }: Props) {
 
         <Link href="/" className="navLink">
           <Icon name="sair" />
-          Sair
+          {t('Sair')}
         </Link>
       </nav>
 
       <main className="content">
         <div className="pageHeader">
           <div>
-            <h1>{title}</h1>
-            {subtitle && <p>{subtitle}</p>}
+            <h1>{t(title)}</h1>
+            {subtitle && <p>{t(subtitle)}</p>}
           </div>
-          {actions ?? <span className="pill">Dados de exemplo</span>}
+          {actions ?? <span className="pill">{t('Dados de exemplo')}</span>}
         </div>
 
         {children}
 
         <p className="legal">
-          RankLog não é endossado pela Riot Games. VALORANT é marca registrada
-          da Riot Games, Inc. ·{' '}
+          {t(
+            'RankLog não é endossado pela Riot Games. VALORANT é marca registrada da Riot Games, Inc.'
+          )}{' '}
+          ·{' '}
           <Link href="/privacidade" style={{ textDecoration: 'underline' }}>
-            Privacidade
+            {t('Privacidade')}
           </Link>
         </p>
       </main>

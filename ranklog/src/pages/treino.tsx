@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Layout from 'components/Layout'
+import { T } from 'lib/i18n'
 
 // Treino de mira próprio do RankLog.
 // Alvos aparecem em lugares aleatórios; o jogador clica o mais rápido possível.
@@ -158,7 +159,11 @@ const TreinoPage = () => {
     <Layout
       title="Treino de mira"
       subtitle="Clique nos alvos o mais rápido que conseguir. Errar o clique conta como erro."
-      actions={<span className="pill">Funciona sem a API da Riot</span>}
+      actions={
+        <span className="pill">
+          <T>Funciona sem a API da Riot</T>
+        </span>
+      }
     >
       <section
         style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}
@@ -177,21 +182,25 @@ const TreinoPage = () => {
               setLast(null)
             }}
           >
-            {m.name} · {m.seconds}s
+            <T>{m.name}</T> · {m.seconds}s
           </button>
         ))}
       </section>
       <p className="hint" style={{ marginTop: -12 }}>
-        {mode.description}
+        <T>{mode.description}</T>
       </p>
 
       <section className="grid3" aria-label="Placar do treino">
         <div className="card">
-          <span className="label">Tempo</span>
+          <span className="label">
+            <T>Tempo</T>
+          </span>
           <span className="bigNumber">{timeLeft}s</span>
         </div>
         <div className="card">
-          <span className="label">Acertos / erros</span>
+          <span className="label">
+            <T>Acertos / erros</T>
+          </span>
           <span className="bigNumber">
             <span style={{ color: 'var(--accent)' }}>{hits}</span>
             <span style={{ color: 'var(--faint)', fontSize: 28 }}>
@@ -201,7 +210,9 @@ const TreinoPage = () => {
           </span>
         </div>
         <div className="card">
-          <span className="label">Precisão · reação média</span>
+          <span className="label">
+            <T>Precisão · reação média</T>
+          </span>
           <span className="bigNumber">
             {accuracy}%
             <span style={{ color: 'var(--faint)', fontSize: 24 }}>
@@ -260,19 +271,21 @@ const TreinoPage = () => {
           >
             {last ? (
               <>
-                <div className="label">Resultado · {last.mode}</div>
+                <div className="label">
+                  <T>Resultado</T> · <T>{last.mode}</T>
+                </div>
                 <div style={{ font: '700 34px var(--font-head)' }}>
                   {last.hits} acertos · {last.accuracy}% · {last.reaction} ms
                 </div>
                 {best && best.hits === last.hits && (
                   <div style={{ color: 'var(--accent)' }}>
-                    Novo recorde nesse modo!
+                    <T>Novo recorde nesse modo!</T>
                   </div>
                 )}
               </>
             ) : (
               <div style={{ color: 'var(--muted)' }}>
-                Escolha um modo e aperte começar.
+                <T>Escolha um modo e aperte começar.</T>
               </div>
             )}
             <button type="button" className="btn primary" onClick={start}>
@@ -287,19 +300,31 @@ const TreinoPage = () => {
           className="tr th"
           style={{ gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1fr 1fr' }}
         >
-          <span>Data</span>
-          <span>Modo</span>
-          <span>Acertos</span>
-          <span>Erros</span>
-          <span>Precisão</span>
-          <span>Reação</span>
+          <span>
+            <T>Data</T>
+          </span>
+          <span>
+            <T>Modo</T>
+          </span>
+          <span>
+            <T>Acertos</T>
+          </span>
+          <span>
+            <T>Erros</T>
+          </span>
+          <span>
+            <T>Precisão</T>
+          </span>
+          <span>
+            <T>Reação</T>
+          </span>
         </div>
         {history.length === 0 && (
           <div
             className="tr"
             style={{ gridTemplateColumns: '1fr', color: 'var(--muted)' }}
           >
-            Nenhum treino ainda. Seus resultados ficam salvos aqui.
+            <T>Nenhum treino ainda. Seus resultados ficam salvos aqui.</T>
           </div>
         )}
         {history.slice(0, 10).map((h, i) => (
@@ -309,7 +334,9 @@ const TreinoPage = () => {
             style={{ gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1fr 1fr' }}
           >
             <span style={{ color: 'var(--muted)' }}>{h.date}</span>
-            <span>{h.mode}</span>
+            <span>
+              <T>{h.mode}</T>
+            </span>
             <span>{h.hits}</span>
             <span>{h.misses}</span>
             <span>{h.accuracy}%</span>

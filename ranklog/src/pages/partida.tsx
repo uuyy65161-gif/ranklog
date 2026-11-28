@@ -1,5 +1,6 @@
 import Layout from 'components/Layout'
 import { matchDetail } from 'data/sample'
+import { T } from 'lib/i18n'
 
 // Placar DEPOIS da partida.
 // Ranque e estatísticas só aparecem para quem usa o RankLog e não bloqueou.
@@ -32,7 +33,7 @@ function Row({ p }: { p: Player }) {
               </>
             ) : (
               <span style={{ color: 'var(--muted)' }}>
-                {p.blocked ? 'Perfil bloqueado' : 'Não usa o RankLog'}
+                <T>{p.blocked ? 'Perfil bloqueado' : 'Não usa o RankLog'}</T>
               </span>
             )}
           </div>
@@ -50,10 +51,18 @@ function Team({ title, players }: { title: string; players: Player[] }) {
   return (
     <section className="table" aria-label={title}>
       <div className="tr th" style={{ gridTemplateColumns: cols }}>
-        <span>{title}</span>
-        <span>Ranque</span>
-        <span>K/D/A</span>
-        <span>HS</span>
+        <span>
+          <T>{title}</T>
+        </span>
+        <span>
+          <T>Ranque</T>
+        </span>
+        <span>
+          <T>K/D/A</T>
+        </span>
+        <span>
+          <T>HS</T>
+        </span>
       </div>
       {players.map((p, i) => (
         <Row key={i} p={p} />
@@ -66,15 +75,14 @@ const PartidaPage = () => {
   const m = matchDetail
   const won = m.score.ally > m.score.enemy
   return (
-    <Layout
-      title={`${m.map} · ${m.mode}`}
-      subtitle="Placar da partida que já terminou."
-    >
+    <Layout title={m.map} subtitle="Placar da partida que já terminou.">
       <div
         className="card"
         style={{ alignItems: 'center', textAlign: 'center' }}
       >
-        <span className="label">{won ? 'Vitória' : 'Derrota'}</span>
+        <span className="label">
+          <T>{won ? 'Vitória' : 'Derrota'}</T>
+        </span>
         <span className="bigNumber">
           <span style={{ color: won ? 'var(--accent)' : 'var(--warn)' }}>
             {m.score.ally}
@@ -88,8 +96,10 @@ const PartidaPage = () => {
       <Team title="Time inimigo" players={m.enemy} />
 
       <p className="hint">
-        Ranque e estatísticas aparecem só para quem conectou a conta no RankLog
-        e não bloqueou o perfil. Nada é mostrado durante a partida.
+        <T>
+          Ranque e estatísticas aparecem só para quem conectou a conta no
+          RankLog e não bloqueou o perfil. Nada é mostrado durante a partida.
+        </T>
       </p>
     </Layout>
   )

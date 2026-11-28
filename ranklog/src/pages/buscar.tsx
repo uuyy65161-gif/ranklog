@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Layout from 'components/Layout'
 import { appUsers } from 'data/sample'
+import { T } from 'lib/i18n'
 
 // Busca só entre quem usa o RankLog e não bloqueou o perfil.
 // Quem nunca conectou a conta não aparece aqui.
@@ -19,13 +20,15 @@ const BuscarPage = () => {
       subtitle="Veja o perfil de quem usa o RankLog e deixou o perfil público."
     >
       <div className="field" style={{ maxWidth: 520 }}>
-        <label htmlFor="busca">Nome#tag</label>
+        <label htmlFor="busca">
+          <T>Nome#tag</T>
+        </label>
         <input
           id="busca"
           type="search"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Ex.: Lua#mira"
+          placeholder="Lua#mira"
         />
       </div>
 
@@ -34,19 +37,31 @@ const BuscarPage = () => {
           className="tr th"
           style={{ gridTemplateColumns: '2fr 1.4fr 1fr 1fr 1.2fr' }}
         >
-          <span>Jogador</span>
-          <span>Ranque</span>
-          <span>HS</span>
-          <span>K/D</span>
-          <span>Agente principal</span>
+          <span>
+            <T>Jogador</T>
+          </span>
+          <span>
+            <T>Ranque</T>
+          </span>
+          <span>
+            <T>HS</T>
+          </span>
+          <span>
+            <T>K/D</T>
+          </span>
+          <span>
+            <T>Agente principal</T>
+          </span>
         </div>
         {results.length === 0 && (
           <div
             className="tr"
             style={{ gridTemplateColumns: '1fr', color: 'var(--muted)' }}
           >
-            Ninguém encontrado. A pessoa pode não usar o RankLog ou ter
-            bloqueado o perfil.
+            <T>
+              Ninguém encontrado. A pessoa pode não usar o RankLog ou ter
+              bloqueado o perfil.
+            </T>
           </div>
         )}
         {results.map(u => (
@@ -70,8 +85,10 @@ const BuscarPage = () => {
       </section>
 
       <p className="hint">
-        Só aparecem jogadores que conectaram a conta Riot no RankLog e não
-        bloquearam o perfil.
+        <T>
+          Só aparecem jogadores que conectaram a conta Riot no RankLog e não
+          bloquearam o perfil.
+        </T>
       </p>
     </Layout>
   )

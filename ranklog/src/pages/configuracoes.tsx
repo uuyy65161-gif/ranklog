@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Layout from 'components/Layout'
 import { defaultSettings } from 'data/sample'
+import { LANGS, T, useLang, useT } from 'lib/i18n'
 
 type Crosshair = { id: number; name: string; code: string }
 type Settings = typeof defaultSettings
@@ -18,6 +19,8 @@ function load(): Settings {
 }
 
 const ConfiguracoesPage = () => {
+  const t = useT()
+  const { lang, setLang } = useLang()
   const [s, setS] = useState<Settings>(defaultSettings)
   const [saved, setSaved] = useState(false)
   const [draftName, setDraftName] = useState('')
@@ -69,10 +72,33 @@ const ConfiguracoesPage = () => {
       subtitle="Guarde sua sensibilidade e suas retículas pra nunca mais perder."
       actions={
         <button type="button" className="btn primary" onClick={save}>
-          {saved ? 'Salvo ✓' : 'Salvar configurações'}
+          {saved ? t('Salvo ✓') : t('Salvar configurações')}
         </button>
       }
     >
+      <section className="card" style={{ gap: 14 }}>
+        <h2 className="label">{t('Idioma do site')}</h2>
+        <div
+          role="group"
+          aria-label={t('Idioma do site')}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}
+        >
+          {LANGS.map(l => (
+            <button
+              key={l.id}
+              type="button"
+              className={`btn${l.id === lang ? ' primary' : ''}`}
+              aria-pressed={l.id === lang}
+              onClick={() => setLang(l.id)}
+              style={{ borderRadius: 999 }}
+            >
+              {l.name}
+            </button>
+          ))}
+        </div>
+        <p className="hint">{t('O idioma fica salvo neste computador.')}</p>
+      </section>
+
       <section
         className="card"
         style={{
@@ -84,7 +110,9 @@ const ConfiguracoesPage = () => {
         }}
       >
         <div style={{ flex: '1 1 320px' }}>
-          <h2 className="label">Privacidade do perfil</h2>
+          <h2 className="label">
+            <T>Privacidade do perfil</T>
+          </h2>
           <p
             style={{
               marginTop: 8,
@@ -93,9 +121,11 @@ const ConfiguracoesPage = () => {
               lineHeight: 1.5
             }}
           >
-            {s.profilePublic
-              ? 'Seu perfil está público: outros usuários do RankLog podem ver seu ranque e suas estatísticas.'
-              : 'Seu perfil está bloqueado: ninguém além de você vê seus dados.'}
+            {t(
+              s.profilePublic
+                ? 'Seu perfil está público: outros usuários do RankLog podem ver seu ranque e suas estatísticas.'
+                : 'Seu perfil está bloqueado: ninguém além de você vê seus dados.'
+            )}
           </p>
         </div>
         <button
@@ -105,12 +135,14 @@ const ConfiguracoesPage = () => {
           className={`btn${s.profilePublic ? ' primary' : ''}`}
           onClick={() => update({ profilePublic: !s.profilePublic })}
         >
-          {s.profilePublic ? 'Público' : 'Bloqueado'}
+          {t(s.profilePublic ? 'Público' : 'Bloqueado')}
         </button>
       </section>
 
       <section className="card" style={{ gap: 20 }}>
-        <h2 className="label">Sensibilidade</h2>
+        <h2 className="label">
+          <T>Sensibilidade</T>
+        </h2>
         <div
           style={{
             display: 'grid',
@@ -157,7 +189,9 @@ const ConfiguracoesPage = () => {
           }}
         >
           <div>
-            <div className="label">eDPI</div>
+            <div className="label">
+              <T>eDPI</T>
+            </div>
             <div
               style={{
                 font: '700 30px var(--font-head)',
@@ -175,31 +209,39 @@ const ConfiguracoesPage = () => {
               flex: '1 1 260px'
             }}
           >
-            Calculado sozinho: DPI × sensibilidade. É o número que você usa pra
-            comparar sua sensibilidade com a de outros jogadores.
+            <T>
+              Calculado sozinho: DPI × sensibilidade. É o número que você usa
+              pra comparar sua sensibilidade com a de outros jogadores.
+            </T>
           </span>
         </div>
       </section>
 
       <section className="row">
         <div className="card" style={{ gap: 16 }}>
-          <h2 className="label">Salvar retícula</h2>
+          <h2 className="label">
+            <T>Salvar retícula</T>
+          </h2>
           <div className="field">
-            <label htmlFor="xname">Nome</label>
+            <label htmlFor="xname">
+              <T>Nome</T>
+            </label>
             <input
               id="xname"
               value={draftName}
               onChange={e => setDraftName(e.target.value)}
-              placeholder="Ex.: Principal"
+              placeholder={t('Ex.: Principal')}
             />
           </div>
           <div className="field">
-            <label htmlFor="xcode">Código da retícula</label>
+            <label htmlFor="xcode">
+              <T>Código da retícula</T>
+            </label>
             <input
               id="xcode"
               value={draftCode}
               onChange={e => setDraftCode(e.target.value)}
-              placeholder="Cole aqui o código copiado no jogo"
+              placeholder={t('Cole aqui o código copiado no jogo')}
               style={{ fontFamily: 'ui-monospace, monospace', fontSize: 14 }}
             />
           </div>
@@ -209,16 +251,20 @@ const ConfiguracoesPage = () => {
             style={{ alignSelf: 'flex-start' }}
             onClick={addCrosshair}
           >
-            + Salvar retícula
+            <T>+ Salvar retícula</T>
           </button>
           <p className="hint">
-            No jogo: Configurações › Retícula › Exportar código. Depois é só
-            colar aqui.
+            <T>
+              No jogo: Configurações › Retícula › Exportar código. Depois é só
+              colar aqui.
+            </T>
           </p>
         </div>
 
         <div className="card">
-          <h2 className="label">Minhas retículas ({s.crosshairs.length})</h2>
+          <h2 className="label">
+            <T>Minhas retículas</T> ({s.crosshairs.length})
+          </h2>
           {s.crosshairs.map(c => (
             <div
               key={c.id}
@@ -250,9 +296,9 @@ const ConfiguracoesPage = () => {
                 type="button"
                 className="btn"
                 onClick={() => copy(c)}
-                aria-label={`Copiar código da retícula ${c.name}`}
+                aria-label={t('Copiar código da retícula {n}', { n: c.name })}
               >
-                {copied === c.id ? 'Copiado' : 'Copiar'}
+                {t(copied === c.id ? 'Copiado' : 'Copiar')}
               </button>
               <button
                 type="button"
@@ -262,9 +308,9 @@ const ConfiguracoesPage = () => {
                     crosshairs: s.crosshairs.filter(x => x.id !== c.id)
                   })
                 }
-                aria-label={`Apagar retícula ${c.name}`}
+                aria-label={t('Apagar retícula {n}', { n: c.name })}
               >
-                Apagar
+                <T>Apagar</T>
               </button>
             </div>
           ))}
@@ -283,7 +329,9 @@ function NumberField(props: {
 }) {
   return (
     <div className="field">
-      <label htmlFor={props.id}>{props.label}</label>
+      <label htmlFor={props.id}>
+        <T>{props.label}</T>
+      </label>
       <input
         id={props.id}
         type="number"

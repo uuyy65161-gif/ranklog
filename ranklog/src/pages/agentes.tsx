@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Layout from 'components/Layout'
 import { agents } from 'data/sample'
 import { fetchAgentIcons } from 'lib/content'
+import { T } from 'lib/i18n'
 
 const cols = '48px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr) 96px'
 
@@ -23,10 +24,18 @@ const AgentesPage = () => {
       <section className="table">
         <div className="tr th" style={{ gridTemplateColumns: cols }}>
           <span>#</span>
-          <span>Agente</span>
-          <span>Partidas</span>
-          <span>Kills</span>
-          <span style={{ textAlign: 'right' }}>Total</span>
+          <span>
+            <T>Agente</T>
+          </span>
+          <span>
+            <T>Partidas</T>
+          </span>
+          <span>
+            <T>Kills</T>
+          </span>
+          <span style={{ textAlign: 'right' }}>
+            <T>Total</T>
+          </span>
         </div>
 
         {sorted.map((a, i) => (
@@ -69,7 +78,7 @@ const AgentesPage = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <span style={{ fontWeight: 600, fontSize: 15 }}>{a.name}</span>
                 <span style={{ fontSize: 12, color: 'var(--faint)' }}>
-                  {a.role}
+                  <T>{a.role}</T>
                 </span>
               </div>
             </div>
